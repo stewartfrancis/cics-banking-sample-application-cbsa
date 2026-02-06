@@ -37,6 +37,9 @@ Thumbs.db
 # Uploaded files
 uploaded_files/
 
+# Data files (JSON storage)
+data/
+
 # Build outputs
 dist/
 build/
