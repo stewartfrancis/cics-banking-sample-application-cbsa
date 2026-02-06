@@ -1,0 +1,887 @@
+openapi: 3.0.3
+info:
+  contact:
+    name: CBSA Development Team
+  description: |
+    RESTful API for the CICS Banking Sample Application (CBSA).
+    Provides customer and account management operations.
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  title: CICS Banking Sample Application API
+  version: 1.0.0
+servers:
+- description: Customer Service API
+  url: "{customerServiceUrl}"
+  variables:
+    customerServiceUrl:
+      default: http://localhost:8080/customer
+      description: Base URL for customer service (set via REACT_APP_CUSTOMER_URL)
+- description: Account Service API
+  url: "{accountServiceUrl}"
+  variables:
+    accountServiceUrl:
+      default: http://localhost:8080/account
+      description: Base URL for account service (set via REACT_APP_ACCOUNT_URL)
+tags:
+- description: Customer management operations
+  name: Customers
+- description: Account management operations
+  name: Accounts
+paths:
+  /customer:
+    post:
+      description: Creates a new customer profile in the banking system
+      operationId: createCustomer
+      requestBody:
+        content:
+          application/json:
+            example:
+              customerName: Mr John Smith
+              customerAddress: "123 Main Street, London"
+              dateOfBirth: 1980-05-15
+              sortCode: "987654"
+            schema:
+              $ref: "#/components/schemas/CustomerCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+          description: Customer created successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid input
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Create a new customer
+      tags:
+      - Customers
+      x-eov-operation-handler: controllers/CustomersController
+  /customer/{customerNumber}:
+    delete:
+      description: |
+        Deletes a customer from the system.
+        Note: Customer must have no associated accounts before deletion.
+      operationId: deleteCustomer
+      parameters:
+      - description: Unique customer identifier
+        example: "1000"
+        explode: false
+        in: path
+        name: customerNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/deleteCustomer_200_response"
+          description: Customer deleted successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Customer has associated accounts
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Customer not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Delete customer
+      tags:
+      - Customers
+      x-eov-operation-handler: controllers/CustomersController
+    get:
+      description: Retrieves a specific customer by their customer number
+      operationId: getCustomerByNumber
+      parameters:
+      - description: Unique customer identifier
+        example: "1000"
+        explode: false
+        in: path
+        name: customerNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+          description: Customer found
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Customer not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Get customer by number
+      tags:
+      - Customers
+      x-eov-operation-handler: controllers/CustomersController
+    put:
+      description: Updates an existing customer's information
+      operationId: updateCustomer
+      parameters:
+      - description: Unique customer identifier
+        example: "1000"
+        explode: false
+        in: path
+        name: customerNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              customerName: Mr John Smith
+              customerAddress: "456 New Street, Manchester"
+              dateOfBirth: 1980-05-15
+              sortCode: "987654"
+              creditScore: 750
+            schema:
+              $ref: "#/components/schemas/CustomerUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+          description: Customer updated successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid input
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Customer not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Update customer
+      tags:
+      - Customers
+      x-eov-operation-handler: controllers/CustomersController
+  /customer/name:
+    get:
+      description: |
+        Searches for customers by name (case sensitive).
+        Returns up to 10 results. Note: This operation is slower as it's designed to drive Java workload.
+      operationId: searchCustomersByName
+      parameters:
+      - description: Customer name to search for (case sensitive)
+        example: Smith
+        explode: true
+        in: query
+        name: name
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Maximum number of results to return
+        example: 10
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          maximum: 10
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerSearchResponse"
+          description: Search results
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: No customers found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Search customers by name
+      tags:
+      - Customers
+      x-eov-operation-handler: controllers/CustomersController
+  /account:
+    post:
+      description: Creates a new account for a customer
+      operationId: createAccount
+      requestBody:
+        content:
+          application/json:
+            example:
+              customerNumber: "1000"
+              accountType: CURRENT
+              interestRate: "0.5"
+              overdraft: "1000"
+              dateOpened: 2024-01-15
+              sortCode: "987654"
+            schema:
+              $ref: "#/components/schemas/AccountCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+          description: Account created successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid input or customer has reached maximum accounts (10)
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Customer not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Create a new account
+      tags:
+      - Accounts
+      x-eov-operation-handler: controllers/AccountsController
+  /account/{accountNumber}:
+    delete:
+      description: Deletes an account from the system
+      operationId: deleteAccount
+      parameters:
+      - description: Unique account identifier
+        example: "5000"
+        explode: false
+        in: path
+        name: accountNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/deleteAccount_200_response"
+          description: Account deleted successfully
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Account not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Delete account
+      tags:
+      - Accounts
+      x-eov-operation-handler: controllers/AccountsController
+    get:
+      description: Retrieves a specific account by its account number
+      operationId: getAccountByNumber
+      parameters:
+      - description: Unique account identifier
+        example: "5000"
+        explode: false
+        in: path
+        name: accountNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+          description: Account found
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Account not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Get account by number
+      tags:
+      - Accounts
+      x-eov-operation-handler: controllers/AccountsController
+    put:
+      description: Updates an existing account's information
+      operationId: updateAccount
+      parameters:
+      - description: Unique account identifier
+        example: "5000"
+        explode: false
+        in: path
+        name: accountNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              id: "5000"
+              customerNumber: "1000"
+              accountType: CURRENT
+              interestRate: "0.75"
+              overdraft: "1500"
+              availableBalance: 2500.0
+              actualBalance: 2500.0
+              dateOpened: 2024-01-15
+              lastStatementDate: 2024-02-01
+              nextStatementDate: 2024-03-01
+              sortCode: "987654"
+            schema:
+              $ref: "#/components/schemas/AccountUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+          description: Account updated successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid input
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Account not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Update account
+      tags:
+      - Accounts
+      x-eov-operation-handler: controllers/AccountsController
+  /account/retrieveByCustomerNumber/{customerNumber}:
+    get:
+      description: Retrieves all accounts belonging to a specific customer
+      operationId: getAccountsByCustomerNumber
+      parameters:
+      - description: Customer number to retrieve accounts for
+        example: "1000"
+        explode: false
+        in: path
+        name: customerNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountListResponse"
+          description: Accounts retrieved successfully
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Customer not found or has no accounts
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Internal server error
+      summary: Get accounts by customer number
+      tags:
+      - Accounts
+      x-eov-operation-handler: controllers/AccountsController
+components:
+  schemas:
+    Customer:
+      example:
+        customerAddress: "123 Main Street, London"
+        customerCreditScore: 750
+        customerCreditScoreReviewDate: 2024-12-31
+        dateOfBirth: 1980-05-15
+        id: "1000"
+        sortCode: "987654"
+        customerName: Mr John Smith
+      properties:
+        id:
+          description: Unique customer identifier
+          example: "1000"
+          type: string
+        customerName:
+          description: Full name of the customer with title
+          example: Mr John Smith
+          type: string
+        customerAddress:
+          description: Customer's address
+          example: "123 Main Street, London"
+          type: string
+        dateOfBirth:
+          description: Customer's date of birth (YYYY-MM-DD)
+          example: 1980-05-15
+          format: date
+          type: string
+        sortCode:
+          description: Bank sort code
+          example: "987654"
+          type: string
+        customerCreditScore:
+          description: Customer's credit score
+          example: 750
+          type: integer
+        customerCreditScoreReviewDate:
+          description: Next credit score review date (YYYY-MM-DD)
+          example: 2024-12-31
+          format: date
+          type: string
+      required:
+      - customerAddress
+      - customerName
+      - dateOfBirth
+      - id
+      - sortCode
+      type: object
+    CustomerCreateRequest:
+      example:
+        customerAddress: "123 Main Street, London"
+        dateOfBirth: 1980-05-15
+        sortCode: "987654"
+        customerName: Mr John Smith
+      properties:
+        customerName:
+          description: Full name of the customer with title
+          example: Mr John Smith
+          type: string
+        customerAddress:
+          description: Customer's address
+          example: "123 Main Street, London"
+          type: string
+        dateOfBirth:
+          description: Customer's date of birth (YYYY-MM-DD)
+          example: 1980-05-15
+          format: date
+          type: string
+        sortCode:
+          description: Bank sort code
+          example: "987654"
+          type: string
+      required:
+      - customerAddress
+      - customerName
+      - dateOfBirth
+      - sortCode
+      type: object
+    CustomerUpdateRequest:
+      example:
+        customerAddress: "456 New Street, Manchester"
+        creditScore: 750
+        dateOfBirth: 1980-05-15
+        sortCode: "987654"
+        customerName: Mr John Smith
+      properties:
+        customerName:
+          description: Full name of the customer with title
+          example: Mr John Smith
+          type: string
+        customerAddress:
+          description: Customer's address
+          example: "456 New Street, Manchester"
+          type: string
+        dateOfBirth:
+          description: Customer's date of birth (YYYY-MM-DD)
+          example: 1980-05-15
+          format: date
+          type: string
+        sortCode:
+          description: Bank sort code
+          example: "987654"
+          type: string
+        creditScore:
+          description: Customer's credit score
+          example: 750
+          type: integer
+      required:
+      - creditScore
+      - customerAddress
+      - customerName
+      - dateOfBirth
+      - sortCode
+      type: object
+    CustomerSearchResponse:
+      example:
+        customers:
+        - customerAddress: "123 Main Street, London"
+          customerCreditScore: 750
+          customerCreditScoreReviewDate: 2024-12-31
+          dateOfBirth: 1980-05-15
+          id: "1000"
+          sortCode: "987654"
+          customerName: Mr John Smith
+        - customerAddress: "123 Main Street, London"
+          customerCreditScore: 750
+          customerCreditScoreReviewDate: 2024-12-31
+          dateOfBirth: 1980-05-15
+          id: "1000"
+          sortCode: "987654"
+          customerName: Mr John Smith
+      properties:
+        customers:
+          description: Array of customers matching the search criteria
+          items:
+            $ref: "#/components/schemas/Customer"
+          type: array
+      type: object
+    Account:
+      example:
+        interestRate: "0.5"
+        lastStatementDate: 2024-02-01
+        dateOpened: 2024-01-15
+        nextStatementDate: 2024-03-01
+        overdraft: "1000"
+        actualBalance: 2500.0
+        accountType: CURRENT
+        id: "5000"
+        customerNumber: "1000"
+        sortCode: "987654"
+        availableBalance: 2500.0
+      properties:
+        id:
+          description: Unique account identifier
+          example: "5000"
+          type: string
+        customerNumber:
+          description: Customer number this account belongs to
+          example: "1000"
+          type: string
+        accountType:
+          description: Type of account
+          enum:
+          - MORTGAGE
+          - ISA
+          - LOAN
+          - SAVING
+          - CURRENT
+          example: CURRENT
+          type: string
+        interestRate:
+          description: Interest rate for the account
+          example: "0.5"
+          type: string
+        overdraft:
+          description: Overdraft limit
+          example: "1000"
+          type: string
+        availableBalance:
+          description: Available balance in the account
+          example: 2500.0
+          format: double
+          type: number
+        actualBalance:
+          description: Actual balance in the account
+          example: 2500.0
+          format: double
+          type: number
+        dateOpened:
+          description: Date the account was opened (YYYY-MM-DD)
+          example: 2024-01-15
+          format: date
+          type: string
+        lastStatementDate:
+          description: Date of last statement (YYYY-MM-DD)
+          example: 2024-02-01
+          format: date
+          type: string
+        nextStatementDate:
+          description: Date of next statement (YYYY-MM-DD)
+          example: 2024-03-01
+          format: date
+          type: string
+        sortCode:
+          description: Bank sort code
+          example: "987654"
+          type: string
+      required:
+      - accountType
+      - customerNumber
+      - id
+      - sortCode
+      type: object
+    AccountCreateRequest:
+      example:
+        interestRate: "0.5"
+        dateOpened: 2024-01-15
+        overdraft: "1000"
+        accountType: CURRENT
+        customerNumber: "1000"
+        sortCode: "987654"
+      properties:
+        customerNumber:
+          description: Customer number this account belongs to
+          example: "1000"
+          type: string
+        accountType:
+          description: Type of account
+          enum:
+          - MORTGAGE
+          - ISA
+          - LOAN
+          - SAVING
+          - CURRENT
+          example: CURRENT
+          type: string
+        interestRate:
+          description: Interest rate for the account
+          example: "0.5"
+          type: string
+        overdraft:
+          description: Overdraft limit
+          example: "1000"
+          type: string
+        dateOpened:
+          description: Date the account was opened (YYYY-MM-DD)
+          example: 2024-01-15
+          format: date
+          type: string
+        sortCode:
+          description: Bank sort code
+          example: "987654"
+          type: string
+      required:
+      - accountType
+      - customerNumber
+      - dateOpened
+      - interestRate
+      - overdraft
+      - sortCode
+      type: object
+    AccountUpdateRequest:
+      example:
+        interestRate: "0.75"
+        lastStatementDate: 2024-02-01
+        dateOpened: 2024-01-15
+        nextStatementDate: 2024-03-01
+        overdraft: "1500"
+        actualBalance: 2500.0
+        accountType: CURRENT
+        id: "5000"
+        customerNumber: "1000"
+        sortCode: "987654"
+        availableBalance: 2500.0
+      properties:
+        id:
+          description: Unique account identifier
+          example: "5000"
+          type: string
+        customerNumber:
+          description: Customer number this account belongs to
+          example: "1000"
+          type: string
+        accountType:
+          description: Type of account
+          enum:
+          - MORTGAGE
+          - ISA
+          - LOAN
+          - SAVING
+          - CURRENT
+          example: CURRENT
+          type: string
+        interestRate:
+          description: Interest rate for the account
+          example: "0.75"
+          type: string
+        overdraft:
+          description: Overdraft limit
+          example: "1500"
+          type: string
+        availableBalance:
+          description: Available balance in the account
+          example: 2500.0
+          format: double
+          type: number
+        actualBalance:
+          description: Actual balance in the account
+          example: 2500.0
+          format: double
+          type: number
+        dateOpened:
+          description: Date the account was opened (YYYY-MM-DD)
+          example: 2024-01-15
+          format: date
+          type: string
+        lastStatementDate:
+          description: Date of last statement (YYYY-MM-DD)
+          example: 2024-02-01
+          format: date
+          type: string
+        nextStatementDate:
+          description: Date of next statement (YYYY-MM-DD)
+          example: 2024-03-01
+          format: date
+          type: string
+        sortCode:
+          description: Bank sort code
+          example: "987654"
+          type: string
+      required:
+      - accountType
+      - actualBalance
+      - availableBalance
+      - customerNumber
+      - dateOpened
+      - id
+      - interestRate
+      - lastStatementDate
+      - nextStatementDate
+      - overdraft
+      - sortCode
+      type: object
+    AccountListResponse:
+      example:
+        numberOfAccounts: 3
+        accounts:
+        - interestRate: "0.5"
+          lastStatementDate: 2024-02-01
+          dateOpened: 2024-01-15
+          nextStatementDate: 2024-03-01
+          overdraft: "1000"
+          actualBalance: 2500.0
+          accountType: CURRENT
+          id: "5000"
+          customerNumber: "1000"
+          sortCode: "987654"
+          availableBalance: 2500.0
+        - interestRate: "0.5"
+          lastStatementDate: 2024-02-01
+          dateOpened: 2024-01-15
+          nextStatementDate: 2024-03-01
+          overdraft: "1000"
+          actualBalance: 2500.0
+          accountType: CURRENT
+          id: "5000"
+          customerNumber: "1000"
+          sortCode: "987654"
+          availableBalance: 2500.0
+      properties:
+        accounts:
+          description: Array of accounts belonging to the customer
+          items:
+            $ref: "#/components/schemas/Account"
+          type: array
+        numberOfAccounts:
+          description: Total number of accounts for the customer
+          example: 3
+          type: integer
+      type: object
+    Error:
+      example:
+        code: NOT_FOUND
+        message: Customer not found
+        timestamp: 2024-01-15T10:30:00Z
+      properties:
+        message:
+          description: Error message
+          example: Customer not found
+          type: string
+        code:
+          description: Error code
+          example: NOT_FOUND
+          type: string
+        timestamp:
+          description: Timestamp of the error
+          example: 2024-01-15T10:30:00Z
+          format: date-time
+          type: string
+      type: object
+    deleteCustomer_200_response:
+      example:
+        message: Customer deleted successfully
+      properties:
+        message:
+          example: Customer deleted successfully
+          type: string
+      type: object
+    deleteAccount_200_response:
+      example:
+        message: Account deleted successfully
+      properties:
+        message:
+          example: Account deleted successfully
+          type: string
+      type: object
