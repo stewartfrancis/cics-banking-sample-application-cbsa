@@ -1,0 +1,108 @@
+/*
+ *
+ *    Copyright IBM Corp. 2023
+ *
+ */
+
+/* Landing Page Styles */
+.landing-page {
+    background-color: var(--cds-background);
+}
+
+.landing-page__banner {
+	padding-top: 3rem;
+	padding-bottom: 3rem;
+	padding-left: 1.5rem;
+	background-color: var(--cds-layer-01);
+}
+
+.landing-page__heading {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.landing-page__subheading {
+    font-size: 1.75rem;
+    font-weight: 400;
+}
+
+.landing-page__p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 1rem 0;
+}
+
+.landing-page__illo {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Tabs */
+.tabs-group {
+    border-bottom: 1px solid var(--cds-border-subtle);
+	background-color: var(--cds-layer-01);
+}
+
+.tabs-group-content {
+    padding: 2rem 0;
+}
+
+/* Control Panel */
+.control-panel-parent {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+}
+
+.control-panel-left-child {
+    flex: 1;
+}
+
+.control-panel-right-child {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-panel-right-child img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive Control Panel */
+@media (max-width: 1055px) {
+    .control-panel-parent {
+        flex-direction: column;
+    }
+}
+
+/* Customer/Account Forms */
+.customer-form,
+.account-form {
+    background-color: var(--cds-layer);
+    padding: 2rem;
+    border-radius: 4px;
+}
+
+/* Error Page */
+.error-page {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.error-page h1 {
+    font-size: 3rem;
+    color: var(--cds-danger);
+    margin-bottom: 1rem;
+}
+
+.error-page p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* Made with Bob */

@@ -1,0 +1,23 @@
+/*
+ *
+ *    Copyright IBM Corp. 2023
+ *
+ */
+
+/* Carbon Design System Customizations */
+/* Using Carbon's default white (light) theme */
+
+/* Button customizations */
+cds-button[kind="ghost"] {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+/* Content area adjustments */
+.cds--content {
+    margin-top: 3rem;
+    padding: 0;
+}
+
+/* Made with Bob */

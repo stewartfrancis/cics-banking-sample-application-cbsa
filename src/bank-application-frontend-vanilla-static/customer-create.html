@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Create Customer - CBSA</title>
+    
+    <!-- Carbon Design System Styles -->
+    <link rel="stylesheet" href="css/carbon-styles.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/carbon-overrides.css">
+</head>
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+    
+    <!-- Main Content -->
+    <div class="cds--content">
+        <div class="cds--grid cds--grid--full-width landing-page">
+            <!-- Banner -->
+            <div class="cds--row">
+                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
+                    <cds-breadcrumb>
+                        <cds-breadcrumb-item>
+                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                        </cds-breadcrumb-item>
+                        <cds-breadcrumb-item>
+                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                        </cds-breadcrumb-item>
+                        <cds-breadcrumb-item>
+                            <cds-breadcrumb-link href="customer-create.html">Create Customer</cds-breadcrumb-link>
+                        </cds-breadcrumb-item>
+                    </cds-breadcrumb>
+                    <h1 class="landing-page__heading">Create new customer</h1>
+                </div>
+            </div>
+            
+            <!-- Form Content -->
+            <div class="content-parent">
+                <div class="left-content">
+                    <div class="cds--row">
+                        <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__r2">
+                            <div class="cds--grid tabs-group-content">
+                                <div class="cds--row">
+                                    <!-- Left Form Column -->
+                                    <div class="cds--col-md-4 cds--col-lg-4 cds--col-sm-4">
+                                        <form id="customer-form" class="left-form">
+                                            <cds-dropdown id="title" label-text="Title" helper-text="Select title">
+                                                <cds-dropdown-item value="">Select...</cds-dropdown-item>
+                                                <cds-dropdown-item value="Mr">Mr</cds-dropdown-item>
+                                                <cds-dropdown-item value="Mrs">Mrs</cds-dropdown-item>
+                                                <cds-dropdown-item value="Miss">Miss</cds-dropdown-item>
+                                                <cds-dropdown-item value="Ms">Ms</cds-dropdown-item>
+                                                <cds-dropdown-item value="Dr">Dr</cds-dropdown-item>
+                                                <cds-dropdown-item value="Drs">Drs</cds-dropdown-item>
+                                                <cds-dropdown-item value="Professor">Professor</cds-dropdown-item>
+                                                <cds-dropdown-item value="Sir">Sir</cds-dropdown-item>
+                                                <cds-dropdown-item value="Lady">Lady</cds-dropdown-item>
+                                                <cds-dropdown-item value="Lord">Lord</cds-dropdown-item>
+                                            </cds-dropdown>
+                                            
+                                            <cds-text-input 
+                                                id="fullName" 
+                                                label="Full name" 
+                                                placeholder="Enter full name"
+                                                required>
+                                            </cds-text-input>
+                                            
+                                            <cds-date-picker>
+                                                <cds-date-picker-input 
+                                                    id="dateOfBirth"
+                                                    kind="single" 
+                                                    label-text="Date of Birth"
+                                                    placeholder="dd/mm/yyyy">
+                                                </cds-date-picker-input>
+                                            </cds-date-picker>
+                                        </form>
+                                    </div>
+                                    
+                                    <!-- Right Form Column -->
+                                    <div class="cds--col-md-4 cds--col-lg-4 cds--col-sm-4">
+                                        <div class="right-form">
+                                            <cds-text-input 
+                                                id="addressLine1" 
+                                                label="Address line 1" 
+                                                placeholder="Enter address"
+                                                required>
+                                            </cds-text-input>
+                                            
+                                            <cds-text-input 
+                                                id="city" 
+                                                label="City" 
+                                                placeholder="Enter city"
+                                                required>
+                                            </cds-text-input>
+                                            
+                                            <br>
+                                            <cds-button id="submit-btn" type="submit">Submit</cds-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-content">
+                    <img class="customer-img" 
+                         src="assets/images/ibm-fireside-chat-trans-bus.png" 
+                         alt="customer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carbon Web Components - Component-specific imports -->
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/ui-shell.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/breadcrumb.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/dropdown.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/text-input.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/date-picker.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/button.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/modal.min.js"></script>
+    
+    <!-- Page Script -->
+    <script type="module">
+        import { createAdminHeader } from './js/components/headers.js';
+        import api from './js/api.js';
+        import { showLoadingModal, hideLoadingModal, showSuccessModal, showErrorModal, parseDate } from './js/utils.js';
+        import { config } from './config.js';
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inject header
+            document.getElementById('header-container').innerHTML = createAdminHeader();
+            
+            // Handle form submission
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                await createCustomer();
+            });
+        });
+        
+        async function createCustomer() {
+            // Get form values
+            const title = document.getElementById('title').value;
+            const fullName = document.getElementById('fullName').value;
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            const addressLine1 = document.getElementById('addressLine1').value;
+            const city = document.getElementById('city').value;
+            
+            // Validate required fields
+            if (!title || !fullName || !addressLine1 || !city) {
+                showErrorModal('Validation Error', 'Please fill in all required fields');
+                return;
+            }
+            
+            // Prepare data
+            const customerAddress = `${addressLine1}, ${city}`;
+            const customerName = `${title} ${fullName}`;
+            const formattedDOB = dateOfBirth ? parseDate(dateOfBirth) : '';
+            
+            const customerData = {
+                customerName: customerName,
+                customerAddress: customerAddress,
+                dateOfBirth: formattedDOB,
+                sortCode: config.defaults.sortCode
+            };
+            
+            // Show loading
+            showLoadingModal('Creating customer...');
+            
+            try {
+                const response = await api.createCustomer(customerData);
+                hideLoadingModal();
+                
+                showSuccessModal(
+                    'Customer created successfully',
+                    `A customer profile for ${fullName} has been created. Customer ID: ${response.id}`,
+                    () => {
+                        window.location.href = 'customer-details.html';
+                    }
+                );
+            } catch (error) {
+                hideLoadingModal();
+                
+                if (error.message.includes('Failed to fetch')) {
+                    showErrorModal('Network Error', 'Failed to connect to the server. Please check your connection.');
+                } else {
+                    showErrorModal('Error', 'Failed to create customer. Please try again.');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
