@@ -19,49 +19,43 @@
     <div id="header-container"></div>
     
     <!-- Main Content -->
-    <div class="cds--content">
-        <div class="cds--grid cds--grid--full-width landing-page">
-            <!-- Banner -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
-                    <cds-breadcrumb>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="customer-delete.html">Delete Customer</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                    </cds-breadcrumb>
-                    <h1 class="landing-page__heading">Delete Customer</h1>
+    <div class="landing-page">
+        <!-- Banner -->
+        <div class="cds--white landing-page__heading landing-page__banner">
+            <cds-breadcrumb>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="customer-delete.html">Delete Customer</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+            </cds-breadcrumb>
+            <h1>Delete Customer</h1>
+        </div>
+
+        <div class="cds--content">
+            <cds-stack gap="7">
+                <div>
+                    <cds-text-input 
+                        id="customerId" 
+                        label="Customer ID" 
+                        placeholder="Enter customer ID to delete">
+                    </cds-text-input>
+                    <br />
+                    <cds-button id="search-btn">Search</cds-button>
                 </div>
-            </div>
-            
-            <!-- Search Section -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4">
-                    <div class="search-section">
-                        <cds-text-input 
-                            id="customerId" 
-                            label="Customer ID" 
-                            placeholder="Enter customer ID to delete">
-                        </cds-text-input>
-                        <cds-button id="search-btn">Search</cds-button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Customer Details Section -->
-            <div id="details-section" class="cds--row" style="display: none;">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4">
+                
+                <!-- Customer Details Section -->
+                <div id="details-section" style="display: none;">
                     <h3>Customer Information</h3>
                     <div id="customer-info"></div>
                     <br>
                     <cds-button id="delete-btn" kind="danger">Delete Customer</cds-button>
                 </div>
-            </div>
+            </cds-stack>
         </div>
     </div>
 
@@ -71,6 +65,9 @@
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/text-input.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/button.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/modal.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/stack.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/form.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/grid.min.js"></script>
     
     <!-- Page Script -->
     <script type="module">
@@ -106,7 +103,7 @@
             showLoadingModal('Searching for customer...');
             
             try {
-                const customer = await api.getCustomer(customerId);
+                const customer = await api.customers.getCustomerByNumber(customerId);
                 currentCustomer = customer;
                 hideLoadingModal();
                 displayCustomerInfo(customer);
@@ -186,7 +183,7 @@
             showLoadingModal('Deleting customer...');
             
             try {
-                await api.deleteCustomer(currentCustomer.id);
+                await api.customers.deleteCustomer(currentCustomer.id);
                 hideLoadingModal();
                 showSuccessModal(
                     'Success', 

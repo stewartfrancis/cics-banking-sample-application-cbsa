@@ -19,25 +19,24 @@
     <div id="header-container"></div>
     
     <!-- Main Content -->
-    <div class="cds--content">
-        <div class="cds--grid cds--grid--full-width landing-page">
-            <!-- Banner -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
-                    <cds-breadcrumb>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="account-details.html">Account Details</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                    </cds-breadcrumb>
-                    <h1 class="landing-page__heading">View/Update Account Details</h1>
-                </div>
+    <div class="cds--content landing-page">
+        <!-- Banner -->
+        <div class="cds--white landing-page__banner">
+            <div class="landing-page__heading">
+                <cds-breadcrumb>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="account-details.html">Account Details</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                </cds-breadcrumb>
+                <h1>View/Update Account Details</h1>
             </div>
+        </div>
             
             <!-- Search Section -->
             <div class="cds--row">
@@ -73,7 +72,6 @@
                         <br>
                         <cds-button id="update-btn">Update Account</cds-button>
                     </form>
-                </div>
             </div>
         </div>
     </div>
@@ -129,7 +127,7 @@
             showLoadingModal('Searching for account...');
             
             try {
-                const account = await api.getAccount(accountId);
+                const account = await api.accounts.getAccountByNumber(accountId);
                 currentAccount = account;
                 hideLoadingModal();
                 displayAccountDetails(account);
@@ -163,7 +161,7 @@
             showLoadingModal('Updating account...');
             
             try {
-                await api.updateAccount(currentAccount.id || currentAccount.accountNumber, updatedData);
+                await api.accounts.updateAccount(currentAccount.id || currentAccount.accountNumber, updatedData);
                 hideLoadingModal();
                 showSuccessModal('Success', 'Account updated successfully');
             } catch (error) {

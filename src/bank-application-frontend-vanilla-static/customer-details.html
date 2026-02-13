@@ -19,81 +19,84 @@
     <div id="header-container"></div>
     
     <!-- Main Content -->
-    <div class="cds--content">
-        <div class="cds--grid cds--grid--full-width landing-page">
-            <!-- Banner -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
-                    <cds-breadcrumb>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="customer-details.html">Customer Details</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                    </cds-breadcrumb>
-                    <h1 class="landing-page__heading">View/Update Customer Details</h1>
-                </div>
-            </div>
-            
-            <!-- Search Section -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4">
-                    <div class="search-section">
-                        <cds-text-input 
-                            id="customerId" 
-                            label="Customer ID" 
-                            placeholder="Enter customer ID">
-                        </cds-text-input>
-                        <cds-button id="search-btn">Search</cds-button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Customer Details Section -->
-            <div id="details-section" class="cds--row" style="display: none;">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4">
+    <cds-layer class="cds--white landing-page layer">
+        <!-- Banner -->
+        <cds-layer class="layer landing-page__heading landing-page__banner">
+            <cds-breadcrumb>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="customer-details.html">Customer Details</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+            </cds-breadcrumb>
+            <h1>View Customer Details</h1>
+        </cds-layer>
+        
+        <div class="cds--content">
+            <cds-stack gap="7">
+
+                <!-- Search Section -->
+                <cds-form class="form-constrained">
+                    <cds-text-input
+                        id="searchCustomerId"
+                        label="Customer ID"
+                        helper-text="Enter the Customer ID to view details">
+                    </cds-text-input>
+                    <br />
+                    <cds-text-input
+                        id="searchCustomerName"
+                        label="Customer Name"
+                        helper-text="Alternatively, search for the customer by name">
+                    </cds-text-input>
+                    <br />
+                    <cds-button id="search-btn">Search</cds-button>
+                </cds-form>
+                    
+                <!-- Customer Details Section -->
+                <cds-layer class="layer cds--content" id="details-section" style="display: none;">
                     <h3>Customer Information</h3>
-                    <form id="customer-form">
-                        <div class="cds--row">
-                            <div class="cds--col-md-4 cds--col-lg-4">
-                                <cds-text-input id="customerName" label="Customer Name" readonly></cds-text-input>
-                                <cds-text-input id="customerAddress" label="Address"></cds-text-input>
-                            </div>
-                            <div class="cds--col-md-4 cds--col-lg-4">
-                                <cds-text-input id="dateOfBirth" label="Date of Birth" readonly></cds-text-input>
-                                <cds-text-input id="sortCode" label="Sort Code" readonly></cds-text-input>
-                            </div>
-                        </div>
+
+                    <cds-form id="customer-form" class="form-constrained">
+                        <cds-text-input id="customerId" label="Customer ID" readonly></cds-text-input>
+                        <cds-text-input id="customerName" label="Customer Name"></cds-text-input>
+                        <cds-text-input id="customerAddress" label="Address"></cds-text-input>
+                        <cds-text-input id="dateOfBirth" label="Date of Birth"></cds-text-input>
+                        <cds-text-input id="sortCode" label="Sort Code" readonly></cds-text-input>
+                        <cds-text-input id="customerCreditScore" label="Credit Score" readonly></cds-text-input>
+                        <cds-text-input id="customerCreditScoreReviewDate" label="Credit Score Review Date" readonly></cds-text-input>
                         <br>
                         <cds-button id="update-btn">Update Customer</cds-button>
-                    </form>
+                    </cds-form>
                     
                     <br><br>
                     <h3>Customer Accounts</h3>
                     <div id="accounts-table"></div>
-                </div>
-            </div>
+                </cds-layer>
+            </cds-stack>
         </div>
-    </div>
+    </cds-layer>
 
     <!-- Carbon Web Components - Component-specific imports -->
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/ui-shell.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/breadcrumb.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/text-input.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/button.min.js"></script>
-    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/dropdown.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/select.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/date-picker.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/modal.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/form.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/stack.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/layer.min.js"></script>
     
     <!-- Page Script -->
     <script type="module">
         import { createAdminHeader } from './js/components/headers.js';
         import api from './js/api.js';
-        import { showLoadingModal, hideLoadingModal, showSuccessModal, showErrorModal, formatDate, formatCurrency } from './js/utils.js';
+        import { showLoadingModal, hideLoadingModal, showSuccessModal, showErrorModal, formatDate, formatCurrency, parseDate } from './js/utils.js';
         
         let currentCustomer = null;
         
@@ -104,7 +107,7 @@
             
             // Handle search
             document.getElementById('search-btn').addEventListener('click', searchCustomer);
-            document.getElementById('customerId').addEventListener('keypress', (e) => {
+            document.getElementById('searchCustomerId').addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') searchCustomer();
             });
             
@@ -113,7 +116,7 @@
         });
         
         async function searchCustomer() {
-            const customerId = document.getElementById('customerId').value.trim();
+            const customerId = document.getElementById('searchCustomerId').value.trim();
             
             if (!customerId) {
                 showErrorModal('Validation Error', 'Please enter a customer ID');
@@ -123,7 +126,7 @@
             showLoadingModal('Searching for customer...');
             
             try {
-                const customer = await api.getCustomer(customerId);
+                const customer = await api.customers.getCustomerByNumber(customerId);
                 currentCustomer = customer;
                 hideLoadingModal();
                 displayCustomerDetails(customer);
@@ -137,17 +140,21 @@
         }
         
         function displayCustomerDetails(customer) {
+            document.getElementById('customerId').value = customer.id || '';
             document.getElementById('customerName').value = customer.customerName || '';
             document.getElementById('customerAddress').value = customer.customerAddress || '';
             document.getElementById('dateOfBirth').value = formatDate(customer.dateOfBirth) || '';
             document.getElementById('sortCode').value = customer.sortCode || '';
+            document.getElementById('customerCreditScore').value = customer.customerCreditScore || '';
+            document.getElementById('customerCreditScoreReviewDate').value = formatDate(customer.customerCreditScoreReviewDate) || '';
             
             document.getElementById('details-section').style.display = 'block';
         }
         
         async function loadCustomerAccounts(customerId) {
             try {
-                const accounts = await api.getAccountsByCustomer(customerId);
+                const response = await api.accounts.getAccountsByCustomerNumber(customerId);
+                const accounts = response.accounts || response;
                 displayAccountsTable(accounts);
             } catch (error) {
                 console.error('Error loading accounts:', error);
@@ -202,15 +209,26 @@
         async function updateCustomer() {
             if (!currentCustomer) return;
             
+            const dateValue = document.getElementById('dateOfBirth').value.trim();
+            const formattedDate = parseDate(dateValue);
+            
+            if (!formattedDate) {
+                showErrorModal('Validation Error', 'Invalid date format. Please use DD/MM/YYYY');
+                return;
+            }
+            
             const updatedData = {
-                ...currentCustomer,
-                customerAddress: document.getElementById('customerAddress').value
+                customerName: document.getElementById('customerName').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                dateOfBirth: formattedDate,
+                sortCode: currentCustomer.sortCode,
+                creditScore: currentCustomer.customerCreditScore
             };
             
             showLoadingModal('Updating customer...');
             
             try {
-                await api.updateCustomer(currentCustomer.id, updatedData);
+                await api.customers.updateCustomer(currentCustomer.id, updatedData);
                 hideLoadingModal();
                 showSuccessModal('Success', 'Customer updated successfully');
             } catch (error) {

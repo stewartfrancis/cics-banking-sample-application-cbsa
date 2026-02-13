@@ -19,58 +19,54 @@
     <div id="header-container"></div>
     
     <!-- Main Content -->
-    <div class="cds--content">
-        <div class="cds--grid cds--grid--full-width landing-page">
-            <!-- Banner -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
-                    <cds-breadcrumb>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="account-delete.html">Delete Account</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                    </cds-breadcrumb>
-                    <h1 class="landing-page__heading">Delete Account</h1>
-                </div>
+    <cds-layer class="cds--white landing-page">
+        <!-- Banner -->
+        <cds-layer class="landing-page__banner">
+            <div class="landing-page__heading">
+                <cds-breadcrumb>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="account-delete.html">Delete Account</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                </cds-breadcrumb>
+                <h1>Delete Account</h1>
             </div>
-            
-            <!-- Search Section -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4">
-                    <div class="search-section">
-                        <cds-text-input 
-                            id="accountId" 
-                            label="Account Number" 
-                            placeholder="Enter account number to delete">
-                        </cds-text-input>
-                        <cds-button id="search-btn">Search</cds-button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Account Details Section -->
-            <div id="details-section" class="cds--row" style="display: none;">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4">
-                    <h3>Account Information</h3>
-                    <div id="account-info"></div>
-                    <br>
-                    <cds-button id="delete-btn" kind="danger">Delete Account</cds-button>
-                </div>
-            </div>
-        </div>
-    </div>
+        </cds-layer>
 
+        <div class="cds--content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <cds-text-input 
+                    id="accountId" 
+                    label="Account Number" 
+                    placeholder="Enter account number to delete">
+                </cds-text-input>
+                <br>
+                <cds-button id="search-btn">Search</cds-button>
+            </div>
+            <br>
+            <!-- Account Details Section -->
+            <cds-layer id="details-section" class="cds--content" style="display: none;">
+                <h3>Account Information</h3>
+                <div id="account-info"></div>
+                <br>
+                <cds-button id="delete-btn" kind="danger">Delete Account</cds-button>
+            </cds-layer>
+        </div>
+    </cds-layer>
+    
     <!-- Carbon Web Components - Component-specific imports -->
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/ui-shell.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/breadcrumb.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/text-input.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/button.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/modal.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/layer.min.js"></script>
     
     <!-- Page Script -->
     <script type="module">
@@ -106,7 +102,7 @@
             showLoadingModal('Searching for account...');
             
             try {
-                const account = await api.getAccount(accountId);
+                const account = await api.accounts.getAccountByNumber(accountId);
                 currentAccount = account;
                 hideLoadingModal();
                 displayAccountInfo(account);
@@ -190,7 +186,7 @@
             showLoadingModal('Deleting account...');
             
             try {
-                await api.deleteAccount(currentAccount.id || currentAccount.accountNumber);
+                await api.accounts.deleteAccount(currentAccount.id || currentAccount.accountNumber);
                 hideLoadingModal();
                 showSuccessModal(
                     'Success', 

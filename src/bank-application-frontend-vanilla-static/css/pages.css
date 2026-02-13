@@ -5,18 +5,32 @@
  */
 
 /* Landing Page Styles */
+.layer {
+    background:var(--cds-layer-background);
+}
+
+cds-layer {
+    background:var(--cds-layer-background);
+}
+
+.cbsa-form-grid > div {
+    row-gap: 1rem;
+}
+
 .landing-page {
-    background-color: var(--cds-background);
+    margin-top: 3rem;
 }
 
 .landing-page__banner {
-	padding-top: 3rem;
-	padding-bottom: 3rem;
-	padding-left: 1.5rem;
-	background-color: var(--cds-layer-01);
+    padding-left: 1.5rem;
 }
 
 .landing-page__heading {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.landing-page__heading > h1 {
     font-size: 2rem;
     font-weight: 400;
     line-height: 1.2;
@@ -33,11 +47,11 @@
     margin: 1rem 0;
 }
 
-.landing-page__illo {
-    max-width: 400px;
+.page-image {
     width: 100%;
     height: auto;
     border-radius: 4px;
+    object-fit: cover;
 }
 
 /* Tabs */
@@ -48,29 +62,6 @@
 
 .tabs-group-content {
     padding: 2rem 0;
-}
-
-/* Control Panel */
-.control-panel-parent {
-    display: flex;
-    gap: 2rem;
-    width: 100%;
-}
-
-.control-panel-left-child {
-    flex: 1;
-}
-
-.control-panel-right-child {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.control-panel-right-child img {
-    max-width: 100%;
-    height: auto;
 }
 
 /* Responsive Control Panel */
@@ -86,6 +77,12 @@
     background-color: var(--cds-layer);
     padding: 2rem;
     border-radius: 4px;
+}
+
+/* Form Width Constraint */
+.form-constrained {
+    max-width: 600px;
+    display: block;
 }
 
 /* Error Page */

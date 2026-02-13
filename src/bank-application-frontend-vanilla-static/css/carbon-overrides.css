@@ -14,10 +14,4 @@ cds-button[kind="ghost"] {
     justify-content: flex-start;
 }
 
-/* Content area adjustments */
-.cds--content {
-    margin-top: 3rem;
-    padding: 0;
-}
-
 /* Made with Bob */

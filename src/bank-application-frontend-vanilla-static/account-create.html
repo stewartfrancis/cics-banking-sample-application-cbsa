@@ -19,107 +19,93 @@
     <div id="header-container"></div>
     
     <!-- Main Content -->
-    <div class="cds--content">
-        <div class="cds--grid cds--grid--full-width landing-page">
-            <!-- Banner -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
-                    <cds-breadcrumb>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="account-create.html">Create Account</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                    </cds-breadcrumb>
-                    <h1 class="landing-page__heading">Create new account</h1>
-                </div>
-            </div>
+    <cds-layer class="cds--white landing-page">
+        <!-- Banner -->
+        <cds-layer class="landing-page__banner landing-page__heading">
+            <cds-breadcrumb>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+                <cds-breadcrumb-item>
+                    <cds-breadcrumb-link href="account-create.html">Create Account</cds-breadcrumb-link>
+                </cds-breadcrumb-item>
+            </cds-breadcrumb>
+            <h1>Create new account</h1>
+        </cds-layer>
             
-            <!-- Form Content -->
-            <div class="content-parent">
-                <div class="left-content">
-                    <div class="cds--row">
-                        <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__r2">
-                            <div class="cds--grid tabs-group-content">
-                                <div class="cds--row">
-                                    <!-- Left Form Column -->
-                                    <div class="cds--col-md-4 cds--col-lg-4 cds--col-sm-4">
-                                        <form id="account-form" class="left-form">
-                                            <cds-text-input 
-                                                id="customerNumber" 
-                                                label="Customer Number" 
-                                                placeholder="Enter customer number"
-                                                required>
-                                            </cds-text-input>
-                                            
-                                            <cds-dropdown id="accountType" label-text="Account Type" helper-text="Select account type">
-                                                <cds-dropdown-item value="">Select...</cds-dropdown-item>
-                                                <cds-dropdown-item value="SAVING">Savings</cds-dropdown-item>
-                                                <cds-dropdown-item value="CURRENT">Current</cds-dropdown-item>
-                                                <cds-dropdown-item value="LOAN">Loan</cds-dropdown-item>
-                                                <cds-dropdown-item value="MORTGAGE">Mortgage</cds-dropdown-item>
-                                                <cds-dropdown-item value="ISA">ISA</cds-dropdown-item>
-                                            </cds-dropdown>
-                                            
-                                            <cds-number-input 
-                                                id="interestRate" 
-                                                label="Interest Rate (%)" 
-                                                value="0"
-                                                min="0"
-                                                max="100"
-                                                step="0.01">
-                                            </cds-number-input>
-                                        </form>
-                                    </div>
-                                    
-                                    <!-- Right Form Column -->
-                                    <div class="cds--col-md-4 cds--col-lg-4 cds--col-sm-4">
-                                        <div class="right-form">
-                                            <cds-number-input 
-                                                id="overdraft" 
-                                                label="Overdraft Limit" 
-                                                value="0"
-                                                min="0"
-                                                step="100">
-                                            </cds-number-input>
-                                            
-                                            <cds-number-input 
-                                                id="actualBalance" 
-                                                label="Initial Balance" 
-                                                value="0"
-                                                step="0.01">
-                                            </cds-number-input>
-                                            
-                                            <br>
-                                            <cds-button id="submit-btn" type="submit">Submit</cds-button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="right-content">
-                    <img class="customer-img" 
-                         src="assets/images/sustainability-v2_0.png" 
-                         alt="account">
-                </div>
-            </div>
-        </div>
-    </div>
+        <!-- Form Content -->
+        <cds-grid class="cds--content">
+            <cds-column lg="6" md="4" sm="2">
+                <cds-form id=account-form">
+                    <cds-stack gap="7">
+                        <cds-form-item>
+                            <cds-text-input 
+                                id="customerNumber" 
+                                label="Customer Number" 
+                                placeholder="Enter customer number"
+                                required>
+                            </cds-text-input>
+                        </cds-form-item>
+                    
+                        <cds-form-item>
+                            <cds-select id="accountType" label-text="Account Type">
+                                <cds-select-item value="">Select...</cds-select-item>
+                                <cds-select-item value="SAVING">Savings</cds-select-item>
+                                <cds-select-item value="CURRENT">Current</cds-select-item>
+                                <cds-select-item value="LOAN">Loan</cds-select-item>
+                                <cds-select-item value="MORTGAGE">Mortgage</cds-select-item>
+                                <cds-select-item value="ISA">ISA</cds-select-item>
+                            </cds-select>
+                        </cds-form-item>
+                    
+                        <cds-form-item>
+                            <cds-number-input 
+                                id="interestRate" 
+                                label="Interest Rate (%)" 
+                                value="0"
+                                min="0"
+                                max="100"
+                                step="0.01">
+                            </cds-number-input>
+                        </cds-form-item>
+                    
+                        <cds-form-item>
+                            <cds-number-input 
+                                id="overdraft" 
+                                label="Overdraft Limit" 
+                                value="0"
+                                min="0"
+                                step="100">
+                            </cds-number-input>
+                        </cds-form-item>
+                
+                        <cds-button id="submit-btn" type="submit">Submit</cds-button>
+                    </cds-stack>
+                </cds-form>
+            </cds-column>
+            <cds-column lg="10" md="4" sm="2">
+                <img class="page-image"
+                        src="assets/images/ibm-db2-support.png"
+                        alt="account">
+            </cds-column>
+        </cds-grid>
+    </cds-layer>
 
     <!-- Carbon Web Components - Component-specific imports -->
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/ui-shell.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/breadcrumb.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/form.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/text-input.min.js"></script>
-    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/dropdown.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/select.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/number-input.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/button.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/modal.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/grid.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/stack.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/layer.min.js"></script>
     
     <!-- Page Script -->
     <script type="module">
@@ -169,7 +155,7 @@
             showLoadingModal('Creating account...');
             
             try {
-                const response = await api.createAccount(accountData);
+                const response = await api.accounts.createAccount(accountData);
                 hideLoadingModal();
                 
                 showSuccessModal(

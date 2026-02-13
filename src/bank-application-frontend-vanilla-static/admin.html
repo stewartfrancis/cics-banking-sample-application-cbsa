@@ -19,88 +19,66 @@
     <div id="header-container"></div>
     
     <!-- Main Content -->
-    <div class="cds--content">
-        <div class="cds--grid cds--grid--full-width landing-page">
-            <!-- Banner -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__banner">
-                    <cds-breadcrumb>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                        <cds-breadcrumb-item>
-                            <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
-                        </cds-breadcrumb-item>
-                    </cds-breadcrumb>
-                    <h1 class="landing-page__heading">
-                        Welcome to CICS Banking Sample Application
-                    </h1>
-                </div>
+    <cds-layer class="cds--white landing-page">
+        <!-- Banner -->
+        <cds-layer class="layer landing-page__banner">
+            <div class="landing-page__heading">
+                <cds-breadcrumb>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="index.html">Home</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                    <cds-breadcrumb-item>
+                        <cds-breadcrumb-link href="admin.html">Control Panel</cds-breadcrumb-link>
+                    </cds-breadcrumb-item>
+                </cds-breadcrumb>
+                <h1>
+                    Welcome to CICS Banking Sample Application
+                </h1>
             </div>
-            
-            <!-- Control Panel Content -->
-            <div class="cds--row">
-                <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__r2">
-                    <cds-tabs value="functions">
-                        <cds-tab id="tab-functions" target="panel-functions" value="functions">User Functions</cds-tab>
-                    </cds-tabs>
+        </cds-layer>
                     
-                    <div class="cds--tab-content">
-                        <div id="panel-functions" role="tabpanel" aria-labelledby="tab-functions">
-                            <div class="cds--grid tabs-group-content">
-                                <div class="control-panel-parent">
-                                    <div class="control-panel-left-child">
-                                        <div class="cds--col-lg-16 cds--col-md-8 cds--col-sm-4 landing-page__tab-content">
-                                            <h5>User Services</h5>
-                                            <br>
-                                            
-                                            <cds-button kind="ghost" href="customer-create.html">
-                                                Create a new customer
-                                            </cds-button>
-                                            <hr class="half-width">
-                                            
-                                            <cds-button kind="ghost" href="customer-delete.html">
-                                                Delete existing customer
-                                            </cds-button>
-                                            <hr class="half-width">
-                                            
-                                            <cds-button kind="ghost" href="customer-details.html">
-                                                View/Update customer details (and see their accounts)
-                                            </cds-button>
-                                            <hr class="half-width">
-                                            
-                                            <br><br>
-                                            <h5>Account Services</h5>
-                                            <br>
-                                            
-                                            <cds-button kind="ghost" href="account-create.html">
-                                                Create a New Account
-                                            </cds-button>
-                                            <hr class="half-width">
-                                            
-                                            <cds-button kind="ghost" href="account-delete.html">
-                                                Delete existing account
-                                            </cds-button>
-                                            <hr class="half-width">
-                                            
-                                            <cds-button kind="ghost" href="account-details.html">
-                                                View/Update account details
-                                            </cds-button>
-                                            <hr class="half-width">
-                                        </div>
-                                    </div>
-                                    <div class="control-panel-right-child">
-                                        <img class="landing-page__illo" 
-                                             src="assets/images/promo-band-illustration-1920x1080-2x.png" 
-                                             alt="Carbon illustration">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <cds-grid class="cds--content">
+            <cds-column lg="8" md="4" sm="2">
+                <h5>User Services</h5>
+                
+                <cds-button kind="ghost" href="customer-create.html">
+                    Create a new customer
+                </cds-button>
+                <hr class="half-width">
+                
+                <cds-button kind="ghost" href="customer-delete.html">
+                    Delete existing customer
+                </cds-button>
+                <hr class="half-width">
+                
+                <cds-button kind="ghost" href="customer-details.html">
+                    View/Update customer details (and see their accounts)
+                </cds-button>
+                <hr class="half-width">
+                
+                <h5>Account Services</h5>
+                
+                <cds-button kind="ghost" href="account-create.html">
+                    Create a New Account
+                </cds-button>
+                <hr class="half-width">
+                
+                <cds-button kind="ghost" href="account-delete.html">
+                    Delete existing account
+                </cds-button>
+                <hr class="half-width">
+                
+                <cds-button kind="ghost" href="account-details.html">
+                    View/Update account details
+                </cds-button>
+                <hr class="half-width">
+            </cds-column>
+            <cds-column lg="8" md="4" sm="2" class="control-panel-right-child">
+                <img class="page-image"
+                        src="assets/images/promo-band-illustration-1920x1080-2x.png"
+                        alt="Carbon illustration">
+            </cds-column>
+        </cds-grid>
     </div>
 
     <!-- Carbon Web Components - Component-specific imports -->
@@ -108,6 +86,8 @@
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/breadcrumb.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/tabs.min.js"></script>
     <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/button.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/grid.min.js"></script>
+    <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.47.0/layer.min.js"></script>
     
     <!-- Page Script -->
     <script type="module">
